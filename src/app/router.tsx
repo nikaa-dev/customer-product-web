@@ -1,11 +1,9 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import AuthLayout from "../features/auth/components/AuthLayout.tsx";
+import AuthLayout from "../features/auth/components/AuthLayout";
 import LoginPage from "../pages/LoginPage";
-
-// Import your pages
-// import HomePage from "../pages/HomePage";
-// import NotFoundPage from "../pages/NotFoundPage";
+import RegisterPage from "../pages/RegisterPage";
+import ForgotPasswordPage from "../pages/ForgotPasswordPage";
 
 const router = createBrowserRouter([
   {
@@ -14,6 +12,14 @@ const router = createBrowserRouter([
       {
         path: "/login",
         element: <LoginPage />,
+      },
+      {
+        path: "/register",
+        element: <RegisterPage />,
+      },
+      {
+        path: "/forgot-password",
+        element: <ForgotPasswordPage />,
       },
     ],
   },
