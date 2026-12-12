@@ -11,7 +11,7 @@ const RegisterForm = () => {
     confirmPassword: "",
   });
 
-  const [confirmPassword, setConfirmPassword] = useState("");
+  // const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -35,7 +35,7 @@ const RegisterForm = () => {
       return;
     }
 
-    if (form.password !== confirmPassword) {
+    if (form.password !== form.confirmPassword) {
       setError("Passwords do not match.");
       return;
     }
@@ -43,13 +43,18 @@ const RegisterForm = () => {
     try {
       setLoading(true);
 
-      await register(form);
+      var response = await register(form);
 
-      setSuccess("Your account has been created successfully!");
+      if (!response.isSuccess) {
+        const authError = response.errors?.[0];
+
+        setError(authError?.message ?? "Registration failed");
+        return;
+      }
 
       setTimeout(() => {
         window.location.href = "/login";
-      }, 1500);
+      }, 150000);
     } catch (err: any) {
       setError(
         err.response?.data?.message || "Registration failed. Please try again.",
@@ -132,9 +137,10 @@ const RegisterForm = () => {
             <input
               id="confirmPassword"
               type={showConfirmPassword ? "text" : "password"}
+              name="confirmPassword"
               placeholder="Confirm your password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
+              value={form.confirmPassword}
+              onChange={handleChange}
               autoComplete="new-password"
               required
             />

@@ -1,4 +1,5 @@
 import api from "../../api/client";
+import type { ApiResponse } from "../../api/types";
 import type {
   LoginRequest,
   LoginResponse,
@@ -10,16 +11,21 @@ import type {
 
 export const login = async (
   credentials: LoginRequest,
-): Promise<LoginResponse> => {
-  const response = await api.post<LoginResponse>("/auth/login", credentials);
+): Promise<ApiResponse<LoginResponse>> => {
+  const response = await api.post<ApiResponse<LoginResponse>>(
+    "/auth/login", 
+    credentials);
 
   return response.data;
 };
 
 export const register = async (
   data: RegisterRequest,
-): Promise<RegisterResponse> => {
-  const response = await api.post<RegisterResponse>("/auth/register", data);
+): Promise<ApiResponse<RegisterResponse>> => {
+  const response = await api.post<ApiResponse<RegisterResponse>>(
+    "/auth/register",
+    data
+  );
 
   return response.data;
 };

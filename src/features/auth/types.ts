@@ -4,11 +4,8 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
-  token: string;
-  refreshToken?: string;
-  userId: string;
-  email: string;
-  fullName: string;
+  accessToken: string;
+  expiresAt: string;
 }
 export interface RegisterRequest {
   fullName: string;

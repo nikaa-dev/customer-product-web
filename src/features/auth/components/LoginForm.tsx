@@ -32,18 +32,20 @@ const LoginForm = () => {
     try {
       setLoading(true);
 
-      const result = await login(form);
+      const response = await login(form);
 
-      // Example only: store token for subsequent API requests.
-      localStorage.setItem("accessToken", result.token);
+      if (!response.isSuccess) {
+        const authError = response.errors?.[0];
+
+        setError(authError?.message ?? "Registration failed");
+        return;
+      }
+      localStorage.setItem("accessToken", response.value!.accessToken);
 
       // Redirect after successful login.
       window.location.href = "/";
     } catch (err: any) {
-      setError(
-        err.response?.data?.message ||
-        "Invalid email or password."
-      );
+      setError(err.response?.data?.message || "Invalid email or password.");
     } finally {
       setLoading(false);
     }
@@ -106,11 +108,7 @@ const LoginForm = () => {
 
         {error && <div className="login-error">{error}</div>}
 
-        <button
-          type="submit"
-          className="login-button"
-          disabled={loading}
-        >
+        <button type="submit" className="login-button" disabled={loading}>
           {loading ? "Signing in..." : "Sign in"}
         </button>
       </form>
