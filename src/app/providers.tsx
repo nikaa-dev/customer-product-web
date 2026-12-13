@@ -1,0 +1,17 @@
+import { GoogleOAuthProvider } from "@react-oauth/google";
+
+interface Props {
+  children: React.ReactNode;
+}
+
+const Providers = ({ children }: Props) => {
+  return (
+    <GoogleOAuthProvider
+      clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
+    >
+      {children}
+    </GoogleOAuthProvider>
+  );
+};
+
+export default Providers;

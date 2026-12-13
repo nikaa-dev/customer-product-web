@@ -2,7 +2,7 @@ import { useState } from "react";
 import { login } from "../api";
 import type { LoginRequest } from "../types";
 import "./LoginForm.css";
-
+import GoogleLoginButton from "../components/GoogleLoginButton";
 const LoginForm = () => {
   const [form, setForm] = useState<LoginRequest>({
     email: "",
@@ -117,6 +117,12 @@ const LoginForm = () => {
         Don't have an account?
         <a href="/register"> Create account</a>
       </div>
+
+      <div className="my-4 text-center">
+        <span>Or continue with</span>
+      </div>
+
+      <GoogleLoginButton />
     </div>
   );
 };
