@@ -1,44 +1,69 @@
 import { GoogleLogin } from "@react-oauth/google";
-import axios from "axios";
+import { googleLogin } from "../api";
+import { useState } from "react";
+import type { GoogleLoginRequest } from "../types";
 
 const GoogleLoginButton = () => {
-  const handleGoogleLogin = async (
-    credentialResponse: {
-      credential?: string;
-    }
-  ) => {
-    try {
-      const idToken = credentialResponse.credential;
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-      if (!idToken) {
-        throw new Error("Google ID token not found");
+  const handleGoogleLogin = async (credentialResponse: {
+    credential?: string;
+  }) => {
+    try {
+      setError("");
+      setLoading(true);
+
+      const token = credentialResponse.credential;
+
+      const request: GoogleLoginRequest = {
+        idToken: token!,
+      };
+
+      if (!request.idToken) {
+        throw new Error("Google ID token not found.");
       }
 
-      const response = await axios.post(
-        `${import.meta.env.VITE_API_URL}/api/auth/google`,
-        {
-          idToken,
-        }
+      const response = await googleLogin(request);
+
+      if (!response.isSuccess || !response.value) {
+        const authError = response.errors?.[0];
+
+        setError(authError?.message ?? "Google login failed.");
+        return;
+      }
+
+      // Save application JWT
+      localStorage.setItem("accessToken", response.value.accessToken);
+
+      // Redirect after successful login
+      window.location.href = "/";
+    } catch (err: any) {
+      console.error("Google login failed:", err);
+
+      setError(
+        err.response?.data?.message ??
+          err.message ??
+          "Google authentication failed.",
       );
-
-      const result = response.data;
-
-      // Adapt this to your existing AuthContext
-      // and LoginResponseDto structure.
-      console.log("Login successful:", result);
-
-    } catch (error) {
-      console.error("Google login failed:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <GoogleLogin
-      onSuccess={handleGoogleLogin}
-      onError={() => {
-        console.error("Google Login Failed");
-      }}
-    />
+    <div>
+      <GoogleLogin
+        onSuccess={handleGoogleLogin}
+        onError={() => {
+          setError("Google authentication failed.");
+        }}
+      />
+
+      {loading && <p>Signing in with Google...</p>}
+
+      {error && <div className="login-error">{error}</div>}
+    </div>
   );
 };
 

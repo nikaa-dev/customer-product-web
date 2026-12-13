@@ -6,15 +6,28 @@ import type {
   RegisterRequest,
   RegisterResponse,
   ForgotPasswordRequest,
-  ForgotPasswordResponse
+  ForgotPasswordResponse,
+  GoogleLoginRequest,
 } from "./types";
 
 export const login = async (
   credentials: LoginRequest,
 ): Promise<ApiResponse<LoginResponse>> => {
   const response = await api.post<ApiResponse<LoginResponse>>(
-    "/auth/login", 
-    credentials);
+    "/auth/login",
+    credentials,
+  );
+
+  return response.data;
+};
+
+export const googleLogin = async (
+  idToken: GoogleLoginRequest,
+): Promise<ApiResponse<LoginResponse>> => {
+  const response = await api.post<ApiResponse<LoginResponse>>(
+    "/auth/google",
+    idToken,
+  );
 
   return response.data;
 };
@@ -24,18 +37,18 @@ export const register = async (
 ): Promise<ApiResponse<RegisterResponse>> => {
   const response = await api.post<ApiResponse<RegisterResponse>>(
     "/auth/register",
-    data
+    data,
   );
 
   return response.data;
 };
 
 export const forgotPassword = async (
-  data: ForgotPasswordRequest
+  data: ForgotPasswordRequest,
 ): Promise<ForgotPasswordResponse> => {
   const response = await api.post<ForgotPasswordResponse>(
     "/auth/forgot-password",
-    data
+    data,
   );
 
   return response.data;
