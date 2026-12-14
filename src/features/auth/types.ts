@@ -29,3 +29,16 @@ export interface ForgotPasswordRequest {
 export interface ForgotPasswordResponse {
   message: string;
 }
+
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+export interface ResetPassword {
+  email: string;
+  token: string;
+  newPassword: string;
+  confirmPassword: string;
+}

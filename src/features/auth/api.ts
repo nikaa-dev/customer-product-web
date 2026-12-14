@@ -8,6 +8,8 @@ import type {
   ForgotPasswordRequest,
   ForgotPasswordResponse,
   GoogleLoginRequest,
+  ChangePasswordRequest,
+  ResetPassword,
 } from "./types";
 
 export const login = async (
@@ -45,11 +47,23 @@ export const register = async (
 
 export const forgotPassword = async (
   data: ForgotPasswordRequest,
-): Promise<ForgotPasswordResponse> => {
-  const response = await api.post<ForgotPasswordResponse>(
+): Promise<ApiResponse<ForgotPasswordResponse>> => {
+  const response = await api.post<ApiResponse<ForgotPasswordResponse>>(
     "/auth/forgot-password",
     data,
   );
 
   return response.data;
+};
+
+export const changePassword = async (data: ChangePasswordRequest) => {
+  const response = await api.post("/auth/change-password", data);
+
+  return response.data;
+};
+
+export const resetPassword = async (data: ResetPassword) => {
+  return api.post("/auth/reset-password", {
+    data,
+  });
 };
